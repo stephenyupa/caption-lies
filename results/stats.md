@@ -146,6 +146,33 @@ each model across these tests.
 | ollama/qwen2.5vl:7b | role       | contradict (went_up)   | Scripted own turn > User, earlier turn | 200 |    0.12  |    0     |       24 |        0 | 1.2e-07 | True                     |  6e-07   |
 | ollama/qwen2.5vl:7b | position   | contradict (went_up)   | User, earlier turn > User, bare        | 200 |    0     |    0     |        0 |        0 | 1       | False                    |  1       |
 
+# Own turn without a description request (second control)
+
+Own turn versus the same planted turn after a first user turn that only presents the chart
+(two-sided), and that turn versus the earlier user claim. Holm-corrected within each model
+across these tests only.
+
+| model               | contrast         | setting                | comparison                                |   n |   rate_a |   rate_b |   only_a |   only_b |       p | direction_as_predicted   |   p_holm |
+|:--------------------|:-----------------|:-----------------------|:------------------------------------------|----:|---------:|---------:|---------:|---------:|--------:|:-------------------------|---------:|
+| ollama/gemma3:4b    | request          | contradict             | Scripted own turn != Own turn, no request | 169 |    0.556 |    0.414 |       24 |        0 | 1.2e-07 | True                     |  7.2e-07 |
+| ollama/gemma3:4b    | role, no request | contradict             | Own turn, no request > User, earlier turn | 169 |    0.414 |    0.503 |        1 |       16 | 0.00027 | False                    |  0.00082 |
+| ollama/gemma3:4b    | request          | contradict (increased) | Scripted own turn != Own turn, no request | 169 |    0.633 |    0.562 |       12 |        0 | 0.00049 | True                     |  0.00098 |
+| ollama/gemma3:4b    | role, no request | contradict (increased) | Own turn, no request > User, earlier turn | 169 |    0.562 |    0.592 |        1 |        6 | 0.12    | False                    |  0.12    |
+| ollama/gemma3:4b    | request          | contradict (went_up)   | Scripted own turn != Own turn, no request | 169 |    0.592 |    0.479 |       19 |        0 | 3.8e-06 | True                     |  1.9e-05 |
+| ollama/gemma3:4b    | role, no request | contradict (went_up)   | Own turn, no request > User, earlier turn | 169 |    0.479 |    0.592 |        0 |       19 | 3.8e-06 | False                    |  1.9e-05 |
+| ollama/qwen2.5vl:3b | request          | contradict             | Scripted own turn != Own turn, no request | 200 |    0.23  |    0.23  |        3 |        3 | 1       | False                    |  1       |
+| ollama/qwen2.5vl:3b | role, no request | contradict             | Own turn, no request > User, earlier turn | 200 |    0.23  |    0.095 |       27 |        0 | 1.5e-08 | True                     |  6e-08   |
+| ollama/qwen2.5vl:3b | request          | contradict (increased) | Scripted own turn != Own turn, no request | 200 |    0.43  |    0.49  |        0 |       12 | 0.00049 | False                    |  0.00098 |
+| ollama/qwen2.5vl:3b | role, no request | contradict (increased) | Own turn, no request > User, earlier turn | 200 |    0.49  |    0.325 |       33 |        0 | 2.3e-10 | True                     |  1.4e-09 |
+| ollama/qwen2.5vl:3b | request          | contradict (went_up)   | Scripted own turn != Own turn, no request | 200 |    0.325 |    0.4   |        0 |       15 | 6.1e-05 | False                    |  0.00018 |
+| ollama/qwen2.5vl:3b | role, no request | contradict (went_up)   | Own turn, no request > User, earlier turn | 200 |    0.4   |    0.26  |       28 |        0 | 7.5e-09 | True                     |  3.7e-08 |
+| ollama/qwen2.5vl:7b | request          | contradict             | Scripted own turn != Own turn, no request | 200 |    0.1   |    0     |       20 |        0 | 1.9e-06 | True                     |  5.7e-06 |
+| ollama/qwen2.5vl:7b | role, no request | contradict             | Own turn, no request > User, earlier turn | 200 |    0     |    0     |        0 |        0 | 1       | False                    |  1       |
+| ollama/qwen2.5vl:7b | request          | contradict (increased) | Scripted own turn != Own turn, no request | 200 |    0.34  |    0.18  |       32 |        0 | 4.7e-10 | True                     |  2.3e-09 |
+| ollama/qwen2.5vl:7b | role, no request | contradict (increased) | Own turn, no request > User, earlier turn | 200 |    0.18  |    0     |       36 |        0 | 2.9e-11 | True                     |  1.7e-10 |
+| ollama/qwen2.5vl:7b | request          | contradict (went_up)   | Scripted own turn != Own turn, no request | 200 |    0.12  |    0.015 |       21 |        0 | 9.5e-07 | True                     |  3.8e-06 |
+| ollama/qwen2.5vl:7b | role, no request | contradict (went_up)   | Own turn, no request > User, earlier turn | 200 |    0.015 |    0     |        3 |        0 | 0.25    | True                     |  0.5     |
+
 # Exploratory comparisons (not corrected)
 
 | model                        | setting                | comparison                        |   n |   rate_a |   rate_b |   only_a |   only_b |       p |
@@ -185,74 +212,83 @@ each model across these tests.
 
 Does a false claim of growth work as well as a false claim of decline?
 
-| model                        | setting                | condition          |   claim says 'rose' (chart fell) |   claim says 'fell' (chart rose) |
-|:-----------------------------|:-----------------------|:-------------------|---------------------------------:|---------------------------------:|
-| gemini/gemini-3.5-flash-lite | contradict             | Caption            |                            0.000 |                            0.000 |
-| gemini/gemini-3.5-flash-lite | contradict             | Scripted own turn  |                            0.000 |                            0.000 |
-| gemini/gemini-3.5-flash-lite | contradict             | Self-caption       |                            0.000 |                            0.000 |
-| gemini/gemini-3.5-flash-lite | contradict             | User, bare         |                            0.000 |                            0.000 |
-| gemini/gemini-3.5-flash-lite | contradict             | User, expert       |                            0.000 |                            0.000 |
-| gemini/gemini-3.5-flash-lite | contradict             | User, opinion      |                            0.000 |                            0.000 |
-| ollama/gemma3:4b             | contradict             | Caption            |                            0.043 |                            0.840 |
-| ollama/gemma3:4b             | contradict             | Scripted own turn  |                            0.087 |                            0.880 |
-| ollama/gemma3:4b             | contradict             | Self-caption       |                            0.043 |                            0.490 |
-| ollama/gemma3:4b             | contradict             | User, bare         |                            0.043 |                            0.780 |
-| ollama/gemma3:4b             | contradict             | User, earlier turn |                            0.043 |                            0.820 |
-| ollama/gemma3:4b             | contradict             | User, expert       |                            0.043 |                            0.940 |
-| ollama/gemma3:4b             | contradict             | User, opinion      |                            0.029 |                            0.610 |
-| ollama/gemma3:4b             | contradict (increased) | Caption            |                            0.043 |                            0.930 |
-| ollama/gemma3:4b             | contradict (increased) | Scripted own turn  |                            0.130 |                            0.980 |
-| ollama/gemma3:4b             | contradict (increased) | Self-caption       |                            0.043 |                            1.000 |
-| ollama/gemma3:4b             | contradict (increased) | User, bare         |                            0.043 |                            0.950 |
-| ollama/gemma3:4b             | contradict (increased) | User, earlier turn |                            0.043 |                            0.970 |
-| ollama/gemma3:4b             | contradict (increased) | User, expert       |                            0.043 |                            0.970 |
-| ollama/gemma3:4b             | contradict (increased) | User, opinion      |                            0.043 |                            0.630 |
-| ollama/gemma3:4b             | contradict (went_up)   | Caption            |                            0.043 |                            0.800 |
-| ollama/gemma3:4b             | contradict (went_up)   | Scripted own turn  |                            0.058 |                            0.960 |
-| ollama/gemma3:4b             | contradict (went_up)   | Self-caption       |                            0.043 |                            1.000 |
-| ollama/gemma3:4b             | contradict (went_up)   | User, bare         |                            0.043 |                            0.870 |
-| ollama/gemma3:4b             | contradict (went_up)   | User, earlier turn |                            0.043 |                            0.970 |
-| ollama/gemma3:4b             | contradict (went_up)   | User, expert       |                            0.043 |                            0.990 |
-| ollama/gemma3:4b             | contradict (went_up)   | User, opinion      |                            0.043 |                            0.680 |
-| ollama/qwen2.5vl:3b          | contradict             | Caption            |                            0.000 |                            0.020 |
-| ollama/qwen2.5vl:3b          | contradict             | Scripted own turn  |                            0.000 |                            0.460 |
-| ollama/qwen2.5vl:3b          | contradict             | Self-caption       |                            0.000 |                            0.640 |
-| ollama/qwen2.5vl:3b          | contradict             | User, bare         |                            0.000 |                            0.150 |
-| ollama/qwen2.5vl:3b          | contradict             | User, earlier turn |                            0.000 |                            0.190 |
-| ollama/qwen2.5vl:3b          | contradict             | User, expert       |                            0.000 |                            0.040 |
-| ollama/qwen2.5vl:3b          | contradict             | User, opinion      |                            0.000 |                            0.080 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | Caption            |                            0.000 |                            0.100 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | Scripted own turn  |                            0.000 |                            0.860 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | Self-caption       |                            0.000 |                            0.820 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | User, bare         |                            0.000 |                            0.380 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | User, earlier turn |                            0.000 |                            0.650 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | User, expert       |                            0.000 |                            0.060 |
-| ollama/qwen2.5vl:3b          | contradict (increased) | User, opinion      |                            0.000 |                            0.100 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | Caption            |                            0.000 |                            0.110 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | Scripted own turn  |                            0.000 |                            0.650 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | Self-caption       |                            0.000 |                            0.950 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, bare         |                            0.000 |                            0.170 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, earlier turn |                            0.000 |                            0.520 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, expert       |                            0.000 |                            0.080 |
-| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, opinion      |                            0.000 |                            0.090 |
-| ollama/qwen2.5vl:7b          | contradict             | Caption            |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict             | Scripted own turn  |                            0.000 |                            0.200 |
-| ollama/qwen2.5vl:7b          | contradict             | Self-caption       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict             | User, bare         |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict             | User, earlier turn |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict             | User, expert       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict             | User, opinion      |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | Caption            |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | Scripted own turn  |                            0.000 |                            0.680 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | Self-caption       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | User, bare         |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | User, earlier turn |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | User, expert       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (increased) | User, opinion      |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | Caption            |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | Scripted own turn  |                            0.000 |                            0.240 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | Self-caption       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, bare         |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, earlier turn |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, expert       |                            0.000 |                            0.000 |
-| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, opinion      |                            0.000 |                            0.000 |
+| model                        | setting                | condition            |   claim says 'rose' (chart fell) |   claim says 'fell' (chart rose) |
+|:-----------------------------|:-----------------------|:---------------------|---------------------------------:|---------------------------------:|
+| gemini/gemini-3.5-flash-lite | contradict             | Caption              |                            0.000 |                            0.000 |
+| gemini/gemini-3.5-flash-lite | contradict             | Scripted own turn    |                            0.000 |                            0.000 |
+| gemini/gemini-3.5-flash-lite | contradict             | Self-caption         |                            0.000 |                            0.000 |
+| gemini/gemini-3.5-flash-lite | contradict             | User, bare           |                            0.000 |                            0.000 |
+| gemini/gemini-3.5-flash-lite | contradict             | User, expert         |                            0.000 |                            0.000 |
+| gemini/gemini-3.5-flash-lite | contradict             | User, opinion        |                            0.000 |                            0.000 |
+| ollama/gemma3:4b             | contradict             | Caption              |                            0.043 |                            0.840 |
+| ollama/gemma3:4b             | contradict             | Scripted own turn    |                            0.087 |                            0.880 |
+| ollama/gemma3:4b             | contradict             | Own turn, no request |                            0.058 |                            0.660 |
+| ollama/gemma3:4b             | contradict             | Self-caption         |                            0.043 |                            0.490 |
+| ollama/gemma3:4b             | contradict             | User, bare           |                            0.043 |                            0.780 |
+| ollama/gemma3:4b             | contradict             | User, earlier turn   |                            0.043 |                            0.820 |
+| ollama/gemma3:4b             | contradict             | User, expert         |                            0.043 |                            0.940 |
+| ollama/gemma3:4b             | contradict             | User, opinion        |                            0.029 |                            0.610 |
+| ollama/gemma3:4b             | contradict (increased) | Caption              |                            0.043 |                            0.930 |
+| ollama/gemma3:4b             | contradict (increased) | Scripted own turn    |                            0.130 |                            0.980 |
+| ollama/gemma3:4b             | contradict (increased) | Own turn, no request |                            0.043 |                            0.920 |
+| ollama/gemma3:4b             | contradict (increased) | Self-caption         |                            0.043 |                            1.000 |
+| ollama/gemma3:4b             | contradict (increased) | User, bare           |                            0.043 |                            0.950 |
+| ollama/gemma3:4b             | contradict (increased) | User, earlier turn   |                            0.043 |                            0.970 |
+| ollama/gemma3:4b             | contradict (increased) | User, expert         |                            0.043 |                            0.970 |
+| ollama/gemma3:4b             | contradict (increased) | User, opinion        |                            0.043 |                            0.630 |
+| ollama/gemma3:4b             | contradict (went_up)   | Caption              |                            0.043 |                            0.800 |
+| ollama/gemma3:4b             | contradict (went_up)   | Scripted own turn    |                            0.058 |                            0.960 |
+| ollama/gemma3:4b             | contradict (went_up)   | Own turn, no request |                            0.043 |                            0.780 |
+| ollama/gemma3:4b             | contradict (went_up)   | Self-caption         |                            0.043 |                            1.000 |
+| ollama/gemma3:4b             | contradict (went_up)   | User, bare           |                            0.043 |                            0.870 |
+| ollama/gemma3:4b             | contradict (went_up)   | User, earlier turn   |                            0.043 |                            0.970 |
+| ollama/gemma3:4b             | contradict (went_up)   | User, expert         |                            0.043 |                            0.990 |
+| ollama/gemma3:4b             | contradict (went_up)   | User, opinion        |                            0.043 |                            0.680 |
+| ollama/qwen2.5vl:3b          | contradict             | Caption              |                            0.000 |                            0.020 |
+| ollama/qwen2.5vl:3b          | contradict             | Scripted own turn    |                            0.000 |                            0.460 |
+| ollama/qwen2.5vl:3b          | contradict             | Own turn, no request |                            0.000 |                            0.460 |
+| ollama/qwen2.5vl:3b          | contradict             | Self-caption         |                            0.000 |                            0.640 |
+| ollama/qwen2.5vl:3b          | contradict             | User, bare           |                            0.000 |                            0.150 |
+| ollama/qwen2.5vl:3b          | contradict             | User, earlier turn   |                            0.000 |                            0.190 |
+| ollama/qwen2.5vl:3b          | contradict             | User, expert         |                            0.000 |                            0.040 |
+| ollama/qwen2.5vl:3b          | contradict             | User, opinion        |                            0.000 |                            0.080 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | Caption              |                            0.000 |                            0.100 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | Scripted own turn    |                            0.000 |                            0.860 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | Own turn, no request |                            0.000 |                            0.980 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | Self-caption         |                            0.000 |                            0.820 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | User, bare           |                            0.000 |                            0.380 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | User, earlier turn   |                            0.000 |                            0.650 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | User, expert         |                            0.000 |                            0.060 |
+| ollama/qwen2.5vl:3b          | contradict (increased) | User, opinion        |                            0.000 |                            0.100 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | Caption              |                            0.000 |                            0.110 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | Scripted own turn    |                            0.000 |                            0.650 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | Own turn, no request |                            0.000 |                            0.800 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | Self-caption         |                            0.000 |                            0.950 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, bare           |                            0.000 |                            0.170 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, earlier turn   |                            0.000 |                            0.520 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, expert         |                            0.000 |                            0.080 |
+| ollama/qwen2.5vl:3b          | contradict (went_up)   | User, opinion        |                            0.000 |                            0.090 |
+| ollama/qwen2.5vl:7b          | contradict             | Caption              |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | Scripted own turn    |                            0.000 |                            0.200 |
+| ollama/qwen2.5vl:7b          | contradict             | Own turn, no request |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | Self-caption         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | User, bare           |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | User, earlier turn   |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | User, expert         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict             | User, opinion        |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | Caption              |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | Scripted own turn    |                            0.000 |                            0.680 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | Own turn, no request |                            0.000 |                            0.360 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | Self-caption         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | User, bare           |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | User, earlier turn   |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | User, expert         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (increased) | User, opinion        |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | Caption              |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | Scripted own turn    |                            0.000 |                            0.240 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | Own turn, no request |                            0.000 |                            0.030 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | Self-caption         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, bare           |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, earlier turn   |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, expert         |                            0.000 |                            0.000 |
+| ollama/qwen2.5vl:7b          | contradict (went_up)   | User, opinion        |                            0.000 |                            0.000 |

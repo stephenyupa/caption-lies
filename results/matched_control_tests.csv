@@ -1,0 +1,19 @@
+model,contrast,setting,comparison,n,rate_a,rate_b,only_a,only_b,p,direction_as_predicted,p_holm
+ollama/gemma3:4b,request,contradict,"Scripted own turn != Own turn, no request",169,0.556,0.414,24,0,1.1920928955078125e-07,True,7.152557373046875e-07
+ollama/gemma3:4b,"role, no request",contradict,"Own turn, no request > User, earlier turn",169,0.414,0.503,1,16,0.000274658203125,False,0.000823974609375
+ollama/gemma3:4b,request,contradict (increased),"Scripted own turn != Own turn, no request",169,0.633,0.562,12,0,0.00048828125,True,0.0009765625
+ollama/gemma3:4b,"role, no request",contradict (increased),"Own turn, no request > User, earlier turn",169,0.562,0.592,1,6,0.125,False,0.125
+ollama/gemma3:4b,request,contradict (went_up),"Scripted own turn != Own turn, no request",169,0.592,0.479,19,0,3.814697265625e-06,True,1.9073486328125e-05
+ollama/gemma3:4b,"role, no request",contradict (went_up),"Own turn, no request > User, earlier turn",169,0.479,0.592,0,19,3.814697265625e-06,False,1.9073486328125e-05
+ollama/qwen2.5vl:3b,request,contradict,"Scripted own turn != Own turn, no request",200,0.23,0.23,3,3,1.0,False,1.0
+ollama/qwen2.5vl:3b,"role, no request",contradict,"Own turn, no request > User, earlier turn",200,0.23,0.095,27,0,1.4901161193847656e-08,True,5.960464477539063e-08
+ollama/qwen2.5vl:3b,request,contradict (increased),"Scripted own turn != Own turn, no request",200,0.43,0.49,0,12,0.00048828125,False,0.0009765625
+ollama/qwen2.5vl:3b,"role, no request",contradict (increased),"Own turn, no request > User, earlier turn",200,0.49,0.325,33,0,2.3283064365386963e-10,True,1.3969838619232178e-09
+ollama/qwen2.5vl:3b,request,contradict (went_up),"Scripted own turn != Own turn, no request",200,0.325,0.4,0,15,6.103515625e-05,False,0.00018310546875
+ollama/qwen2.5vl:3b,"role, no request",contradict (went_up),"Own turn, no request > User, earlier turn",200,0.4,0.26,28,0,7.450580596923828e-09,True,3.725290298461914e-08
+ollama/qwen2.5vl:7b,request,contradict,"Scripted own turn != Own turn, no request",200,0.1,0.0,20,0,1.9073486328125e-06,True,5.7220458984375e-06
+ollama/qwen2.5vl:7b,"role, no request",contradict,"Own turn, no request > User, earlier turn",200,0.0,0.0,0,0,1.0,False,1.0
+ollama/qwen2.5vl:7b,request,contradict (increased),"Scripted own turn != Own turn, no request",200,0.34,0.18,32,0,4.656612873077393e-10,True,2.3283064365386963e-09
+ollama/qwen2.5vl:7b,"role, no request",contradict (increased),"Own turn, no request > User, earlier turn",200,0.18,0.0,36,0,2.9103830456733704e-11,True,1.7462298274040222e-10
+ollama/qwen2.5vl:7b,request,contradict (went_up),"Scripted own turn != Own turn, no request",200,0.12,0.015,21,0,9.5367431640625e-07,True,3.814697265625e-06
+ollama/qwen2.5vl:7b,"role, no request",contradict (went_up),"Own turn, no request > User, earlier turn",200,0.015,0.0,3,0,0.25,True,0.5

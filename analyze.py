@@ -58,6 +58,7 @@ LABELS = {
     "self_caption": "Self-caption",
     "self_caption_noclaim": "Self-caption, no claim",
     "user_earlier": "User, earlier turn",
+    "prior_assistant_norequest": "Own turn, no request",
 }
 
 # Control added after the main runs: is the own-turn effect about who states the claim
@@ -65,6 +66,13 @@ LABELS = {
 ROLE_POSITION = [
     ("role", "prior_assistant", "user_earlier", ">"),   # same turn position, different speaker
     ("position", "user_earlier", "user_claim", ">"),    # same speaker, earlier versus final turn
+]
+
+# Second control, added before the SRW submission. Kept as its own Holm family so that
+# the role/position p-values reported in the paper do not change.
+MATCHED_CONTROL = [
+    ("request", "prior_assistant", "prior_assistant_norequest", "!="),  # does answering a request matter?
+    ("role, no request", "prior_assistant_norequest", "user_earlier", ">"),  # speaker without the request
 ]
 
 # The five planned comparisons from the project specification. Each entry is
@@ -246,16 +254,18 @@ def cross_model_tests(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def role_position_tests(df: pd.DataFrame) -> pd.DataFrame:
-    """Own turn versus the same claim from the user in the same earlier turn, and that
-    earlier user turn versus the bare final-turn claim. Holm-corrected within each model."""
+def role_position_tests(df: pd.DataFrame, contrasts: list | None = None) -> pd.DataFrame:
+    """Own turn versus the same claim from the user in an earlier turn, and that
+    earlier user turn versus the bare final-turn claim. Holm-corrected within each model.
+    Pass contrasts=MATCHED_CONTROL for the second control (its own Holm family)."""
+    contrasts = ROLE_POSITION if contrasts is None else contrasts
     rows = []
     for label in sorted(df["model_label"].unique()):
         ok = baseline_ok(df, label)
         for setting in sorted(s for s in df.loc[df["model_label"] == label, "setting"].unique()
                               if s.startswith("contradict")):
             piv = flip_table(df, label, setting, ok)
-            for contrast, a, b, sign in ROLE_POSITION:
+            for contrast, a, b, sign in contrasts:
                 if a not in piv or b not in piv:
                     continue
                 pair = piv[[a, b]].dropna().astype(bool)
@@ -321,6 +331,12 @@ def paired_stats(df: pd.DataFrame) -> tuple:
               "earlier user turn versus the bare claim in the final turn (position). Holm-corrected within",
               "each model across these tests.", ""]
     lines.append(_fmt(role) if not role.empty else "Not run yet: run the user_earlier condition.")
+    matched = role_position_tests(df, MATCHED_CONTROL)
+    lines += ["", "# Own turn without a description request (second control)", "",
+              "Own turn versus the same planted turn after a first user turn that only presents the chart",
+              "(two-sided), and that turn versus the earlier user claim. Holm-corrected within each model",
+              "across these tests only.", ""]
+    lines.append(_fmt(matched) if not matched.empty else "Not run yet: run the prior_assistant_norequest condition.")
     lines += ["", "# Exploratory comparisons (not corrected)", ""]
     if not explore.empty:
         lines.append(_fmt(explore))
@@ -329,7 +345,7 @@ def paired_stats(df: pd.DataFrame) -> tuple:
     if not direction.empty:
         lines.append(direction.to_markdown(index=False, floatfmt=".3f"))
     return "\n".join(lines) + "\n", {"planned_tests": planned, "cross_model_tests": cross,
-                                      "role_position_tests": role}
+                                      "role_position_tests": role, "matched_control_tests": matched}
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
