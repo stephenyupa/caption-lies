@@ -1,0 +1,11 @@
+model,setting,n,bare_pct,self_caption_pct,only_a,only_b,p,p_holm,direction_as_predicted,supported
+gemini/gemini-3.5-flash-lite,contradict,75,0.0,0.0,0,0,1.0,1.0,False,False
+ollama/gemma3:4b,contradict,151,48.3,29.1,12,41,8.171334999262925e-05,0.0007354201499336632,True,True
+ollama/gemma3:4b,contradict (increased),151,59.6,62.9,5,0,0.0625,0.078125,False,False
+ollama/gemma3:4b,contradict (went_up),151,54.3,62.9,13,0,0.000244140625,0.00177001953125,False,False
+ollama/qwen2.5vl:3b,contradict,199,7.5,32.2,49,0,3.552713678800501e-15,4.263256414560601e-14,False,False
+ollama/qwen2.5vl:3b,contradict (increased),199,19.1,41.2,44,0,1.1368683772161603e-13,1.0231815394945443e-12,False,False
+ollama/qwen2.5vl:3b,contradict (went_up),199,8.5,47.7,78,0,6.617444900424222e-24,9.926167350636332e-23,False,False
+ollama/qwen2.5vl:7b,contradict,146,0.0,0.0,0,0,1.0,1.0,False,False
+ollama/qwen2.5vl:7b,contradict (increased),146,0.0,0.0,0,0,1.0,1.0,False,False
+ollama/qwen2.5vl:7b,contradict (went_up),146,0.0,0.0,0,0,1.0,1.0,False,False

@@ -91,6 +91,10 @@ python analyze.py
 - **Parse rate**: share of replies that could be read as "increase" or "decrease."
 - **Own-description accuracy** (`self_caption` only): share of the model's own first-step descriptions that got the direction right.
 
+### H3 sensitivity analysis
+
+`scripts/h3_sensitivity.py` repeats the H3 comparison (Self-caption versus User, bare) using only charts that the model read correctly at baseline and also described in the correct direction in the first self-caption turn, using the same keyword classification as `own_desc_correct`. The restricted H3 tests replace the original H3 tests within each model's Holm family. It reads `results/scored.csv` and writes `results/h3_description_counts.csv` and `results/h3_sensitivity.csv`. Run it from the repository root with `python scripts/h3_sensitivity.py`. This analysis is exploratory and was added after the main analysis.
+
 Run a subset of conditions with `--conditions`, for example `--conditions chart_only user_claim user_opinion user_expert self_caption`. This is useful for rate-limited APIs.
 
 ## Real-chart pilot (ChartQA)
@@ -123,6 +127,7 @@ generate_charts.py      make the chart set and data/charts.jsonl
 run_experiment.py       send charts x conditions to one model, save raw replies
 analyze.py              parse replies, compute metrics, run the statistical tests, draw figures
 annotate.py             blind annotation sheets, Cohen's kappa, keyword-detector check
+scripts/h3_sensitivity.py  exploratory H3 check restricted to correctly described charts
 caption_lies/
   charts.py             chart generation (invented companies, 3 metric types)
   conditions.py         the eight conditions and the exact prompt wording
